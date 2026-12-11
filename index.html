@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Process Customer Support Digital</title>
+<meta name="claude:search" content="Guide interactif des process de traitement des demandes du Customer Support Digital (CSSD) : maintenance, escalade, annulation, évolution, résiliation, facturation, Stoplist, KYB/KYC. Pour chaque demande : parcours étape par étape, champs à renseigner dans Salesforce et points d’attention. Design épuré, thèmes clair et sombre.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Instrument+Serif&display=swap">
+<style>
+:root{--bg:#f5f6fb;--panel:#fff;--ink:#181a2b;--mute:#646983;--line:#e1e4f0;--soft:#eef0f8;
+--ta:#4f5bd5;--ta-bg:#eceefd;--tb:#0e7c6b;--tb-bg:#e0f4ef;--tc:#b4540a;--tc-bg:#fdf0df;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181a24;--panel:#222536;--ink:#eceef8;--mute:#9a9fb8;--line:#343850;--soft:#2a2d42;--ta:#a0a8ff;--ta-bg:#2d3158;--tb:#62d6c0;--tb-bg:#213e40;--tc:#ffc07a;--tc-bg:#3a3125;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#181a24;--panel:#222536;--ink:#eceef8;--mute:#9a9fb8;--line:#343850;--soft:#2a2d42;--ta:#a0a8ff;--ta-bg:#2d3158;--tb:#62d6c0;--tb-bg:#213e40;--tc:#ffc07a;--tc-bg:#3a3125;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ta);outline-offset:2px}
+.app{max-width:1120px;margin:0 auto;padding:0 28px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0 22px}
+.brand{font-weight:500;font-size:15px;display:flex;align-items:center;gap:10px}
+.brand::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ta)}
+.brand span{color:var(--mute);font-weight:400}
+.tg{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;transition:border-color .15s}
+.tg:hover{border-color:var(--ta)}
+.tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:56px;align-items:start}
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px)}
+#nav{display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px}
+#nav button{text-align:left;border:0;background:none;color:var(--mute);padding:10px 14px;border-radius:10px;font-size:15px;transition:background .15s,color .15s}
+#nav button:hover{color:var(--ink);background:var(--soft)}
+#nav button[aria-current=true]{background:var(--ta-bg);color:var(--ta);font-weight:500}
+.sla{margin:18px 6px 0;padding:12px 14px;border-radius:12px;background:var(--tc-bg);color:var(--tc);font-size:13.5px;line-height:1.45}
+main{min-width:0;max-width:720px;animation:in .25s ease}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.hero{border:1px solid var(--line);border-radius:16px;padding:18px 22px;background:linear-gradient(135deg,var(--ta-bg),var(--panel) 75%)}
+h1{font:400 clamp(28px,4vw,34px)/1.1 "Instrument Serif",Georgia,serif;margin:0;letter-spacing:-.01em}
+.badge{display:inline-block;background:var(--tc-bg);color:var(--tc);border-radius:999px;padding:3px 12px;font:500 12px Geist,sans-serif;margin-left:14px;vertical-align:middle;letter-spacing:0}
+.lead{color:var(--mute);font-size:15.5px;margin:4px 0 0;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px}
+.stat small{display:inline;color:var(--mute);margin-right:6px}.stat span{font-weight:500;overflow-wrap:anywhere}
+section{margin-top:30px}
+h2{font:500 17px/1.2 Geist,sans-serif;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--ta)}
+.motifs{display:flex;flex-wrap:wrap;gap:8px}
+.motifs span{background:var(--ta-bg);color:var(--ta);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.steps{list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:18px;position:relative;padding-bottom:12px}
+.step:not(:last-child)::before{content:"";position:absolute;left:16.5px;top:38px;bottom:-2px;width:2px;background:var(--line)}
+.num{width:34px;height:34px;border-radius:50%;background:var(--ta);color:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.who{display:inline-block;font-size:12.5px;font-weight:500;border-radius:999px;padding:1px 10px}
+.who.ta{background:var(--ta-bg);color:var(--ta)}.who.tb{background:var(--tb-bg);color:var(--tb)}.who.tc{background:var(--tc-bg);color:var(--tc)}
+.card b{display:block;font-weight:500;font-size:17px;margin-top:6px}
+.card p{margin:3px 0 0;color:var(--mute);font-size:15px}
+.alts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.alt{background:var(--soft);border-radius:10px;padding:12px 14px}
+.alt b{font-size:15px;margin:0}.alt p{margin-top:3px;font-size:14.5px}
+.table{border:1px solid var(--line);background:var(--panel);border-radius:14px;margin:0;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(150px,230px) 1fr;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row dt{background:var(--ta-bg);color:var(--ta);font-size:14px;font-weight:500;padding:14px 20px}
+.row dd{margin:0;font-weight:500;padding:14px 20px;overflow-wrap:anywhere}
+.sub{margin:26px 0 12px;color:var(--mute);font-size:14.5px}
+.know{list-style:none;margin:0;padding:18px 22px;background:var(--tc-bg);border-radius:14px}
+.know li{position:relative;padding:5px 0 5px 22px;color:var(--ink)}
+.know li::before{content:"";position:absolute;left:3px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--tc)}
+.know li.imp{background:var(--panel);border:2px solid var(--tc);border-radius:12px;padding:14px 16px 14px 50px;font-weight:600;margin-bottom:10px}
+.know li.imp::before{content:"!";left:15px;top:14px;width:22px;height:22px;background:var(--tc);color:var(--tc-bg);font-size:14px;font-weight:700;display:grid;place-items:center}
+.card.hl{border:2px solid var(--tc);background:var(--tc-bg)}
+.card.hl p{color:var(--ink)}
+@media (max-width:820px){.layout{grid-template-columns:1fr;gap:28px}nav{position:static}#nav{flex-direction:row;overflow-x:auto;gap:6px;padding:6px}#nav button{flex:none;white-space:nowrap}.sla{display:none}.app{padding:0 18px 60px}.row{grid-template-columns:1fr}.row dt{padding-bottom:6px}.row dd{padding-top:10px}.hero{padding:16px}.top{padding-bottom:16px}}
+@media (prefers-reduced-motion:reduce){main{animation:none}}
+@media print{nav,.tg{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="brand">Customer Support Digital<span>Process</span></div>
+<button class="tg" id="tg" type="button" aria-label="Changer de thème"><svg id="ico" viewBox="0 0 24 24"></svg></button></div>
+<div class="layout">
+<nav aria-label="Types de demande"><div id="nav"></div><p class="sla">Délai de traitement : sous 8 h ouvrées ou à J</p></nav>
+<main id="view"></main>
+</div>
+</div>
+<script>
+var GRP="FR-SC-téléassistance digitale";
+var P=[
+{id:"maint",nom:"Maintenance",quand:"Le client est bloqué sur une soumission : envoi en échec, envoi non abouti.",canal:"Via lignes ou tickets",
+motifs:["Assistance sur sollicitation de maintenance","Envoi en échec","Envoi non abouti"],
+steps:[{w:"Client",t:"Appelle entrant ou Demande de rappel"},{w:"Agent",t:"Crée la requête dans SFDC"},{w:"Agent",t:"Prend en charge et traite"},{w:"Agent",t:"Clôture la requête"}],
+f:[["Type de demande","Technical Customer Demand"],["Catégorie du cas","Technical - Maintenance"],["Propriétaire de la requête","Agent créateur"],["Groupe",GRP]],
+k:["S’assurer que la sollicitation est bloquante pour le client","Actions mineures ou majeures qui débloquent la situation","Ne couvre pas les questions sur un besoin non engagé"]},
+{id:"hm",nom:"Hors maintenance",quand:"Question technique qui ne bloque pas le client et ne relève pas d’un problème en cours.",canal:"Via lignes ou tickets",
+motifs:["Demande d’information","Réclamation AR"],
+steps:[{w:"Client",t:"Appelle entrant ou Demande de rappel"},{w:"Agent",t:"Crée la requête dans SFDC"},{w:"Agent",t:"Prend en charge et traite"},{w:"Agent",t:"Clôture la requête"}],
+f:[["Type de demande","Technical Customer Demand"],["Catégorie du cas","Technical - Outside Maintenance"],["Propriétaire de la requête","Agent créateur"],["Groupe",GRP]],
+k:["S’assurer que la sollicitation ne relève pas d’une problématique technique en cours"]},
+{id:"esc",nom:"Escalade",quand:"L’agent ne peut pas résoudre seul : il faut l’appui du Support Produit, des DEV, d’ESKER ou du Support BPA.",canal:"Depuis la requête principale",
+motifs:["Escalade technique"],
+steps:[{w:"Agent",t:"Crée une requête associée",d:"Depuis l’onglet Related List de la requête principale, bouton Nouveau. Propriétaire : Support Produit, statut : Attribué. La description est à renseigner."},{w:"Support Produit",t:"Valide l’escalade"},{w:"Agent",t:"Met à jour le statut selon la destination",alt:[{t:"En attente du développement",d:"Escalade à l’équipe DEV, par mail."},{t:"En attente du Partenaire",d:"Escalade à ESKER."}]},{w:"Destinataire",t:"Traite la demande",d:"ESKER, équipe DEV ou Support BPA."}],
+f:[["Type de demande","Internal Demand"],["Catégorie du cas","Support"],["Propriétaire de la requête","Support Produits"],["Groupe",GRP]],
+x:{t:"Groupes en cours de création",r:[["Esker","FR - SC - PRESTATAIRES"],["Équipe DEV","FR SC NEOTOUCH DEV"],["Support BPA","FR - SC – BPA SUPPORT"]]},
+k:["!Une fois la requête associée créée et attribuée, passer la requête principale en statut En attente","La requête sur laquelle vous escaladez devient la requête principale","La sous-requête reste propriétaire Support Produit","Les commentaires se font toujours sur la requête principale","Pas de clôture automatique : fermer chaque requête séparément"]},
+{id:"annul",nom:"Annulation de soumission",quand:"Le client demande l’arrêt urgent d’un envoi erroné. Prestation facturable.",canal:"Via lignes ou tickets",
+motifs:["Erreur de soumission"],
+steps:[{w:"Client",t:"Demande l’arrêt de l’envoi"},{w:"Agent",t:"Crée la requête dans SFDC"},{w:"Agent",t:"Récupère les informations",d:"Toutes les informations nécessaires à l’arrêt."},{w:"Agent",t:"Obtient l’accord du client par mail",d:"Manuellement, depuis la boîte Agent TéléExpert."},{w:"Agent",t:"Traite puis clôture la requête"}],
+f:[["Type de demande","Incident"],["Catégorie du cas","Technique (dépannage)"],["Propriétaire de la requête","Agent créateur"],["Groupe",GRP]],
+k:["S’assurer d’un devis sur l’accord de traitement","Ne pas garantir la réussite","Mentionner toutes les informations nécessaires"]},
+{id:"devis",nom:"Facturation sur devis",quand:"Une prestation acceptée par devis doit être facturée au client.",canal:"Depuis la requête principale",
+motifs:["Facturation manuelle","Devis manuel par mail"],
+steps:[{w:"Agent",t:"Crée une requête associée pour la DBO",d:"Type d’enregistrement : Administration Support."},{w:"Agent",t:"Joint le devis signé",d:"Le retour du client avec la mention Bon pour accord."},{w:"Agent",t:"Commente la raison"},{w:"Agent",t:"Informe les managers (Transférer KH FR)",d:"Il leur communique le mail d’accord du client avec le numéro de requête DBO, pour suivi et validation."},{w:"Agent",t:"Clôture la requête principale"}],
+f:[["Type de demande","Internal Demand"],["Catégorie du cas","Back Office"],["Propriétaire de la requête","FRABEN BO_SERENSIA"],["Groupe","FRABEN BO_SERENSIA"]],
+k:["Facturation manuelle","Devis manuel, via le mail de la boîte téléExpert","Clôturer la requête principale"]},
+{id:"evol",nom:"Évolution",quand:"Le besoin demande un développement ou un nouveau support (document).",canal:"Via lignes ou tickets",
+motifs:["Nouveau support (document)","Modification nécessaire à une évolution du besoin client"],
+steps:[{w:"Client",t:"Exprime le besoin"},{w:"Agent",t:"Crée la requête dans SFDC"},{w:"Agent",t:"Prend en charge et choisit la voie",alt:[{t:"Technicien RH",d:"Crée une requête. Propriétaire : Tech RH."},{t:"Équipe DEV",d:"Crée une requête. Propriétaire : Agent. Interaction avec les DEV."}]}],
+f:[["Type de demande","Demande de service"],["Catégorie du cas","Demande de fonctionnalité"],["Propriétaire de la requête","FR - SC - PSO AP ou FR - SC - PSO AR"],["Groupe","FR - SC - PSO AP ou FR - SC - PSO AR"]],
+x:{t:"Si la voie est l’équipe DEV",r:[["Propriétaire de la requête","À définir"],["Groupe","À définir"]]},
+k:["S’assurer du besoin","Concerne des paramètres changés chez le client","Peut correspondre à un nouveau support","Un devis préalable accompagne la demande"]},
+{id:"resil",nom:"Résiliation",quand:"Le client souhaite mettre fin à son contrat.",canal:"Via lignes ou tickets",
+motifs:["Le client veut résilier pour diverses raisons"],
+steps:[{w:"Client",t:"Annonce sa volonté de résilier"},{w:"Agent",t:"Crée la requête dans SFDC"},{w:"Agent",t:"Écoute et qualifie",d:"Comprendre les raisons, aider si possible, prendre un maximum d’informations, signaler l’urgence."},{w:"Agent",t:"Crée la tâche depuis le contrat de service"},{w:"CSM",t:"Reçoit la requête",d:"Propriétaire : le CSM du compte, identifié dans Équipe du compte."}],
+f:[["Type de demande","Dossier"],["Catégorie du cas","Demande de résiliation"],["Propriétaire de la requête","Agent CSM"],["Groupe","À définir"]],
+k:["Tenter de comprendre les raisons","Apporter si possible une aide provisoire","Prendre le maximum d’informations","Informer de l’urgence","Créer la tâche à partir du contrat de service","Affecter au CSM (Équipe du compte)"]},
+{id:"info",nom:"Information (hors facturation)",quand:"Le client pose une question liée à son contrat.",canal:"Via lignes ou tickets",
+motifs:["Informations liées au contrat"],
+steps:[{w:"Client",t:"Pose sa question"},{w:"Agent",t:"Crée la requête dans SFDC"},{w:"Agent",t:"Prend en charge et répond"}],
+f:[["Type de demande","Dossier"],["Catégorie du cas","Question produit"],["Propriétaire de la requête","Agent créateur"],["Groupe",GRP]],
+k:["Rester sur les besoins exprimés","Ne pas toucher à l’existant","Proposer une solution en cas de besoin complémentaire"]},
+{id:"stop",nom:"Client en Stoplist",quand:"Le client a des impayés : il faut les régulariser avant toute action de résolution.",canal:"Via lignes ou tickets",badge:"Attente process",
+motifs:["Assistance sur sollicitation de maintenance","Envoi en échec","Envoi non abouti"],
+steps:[{w:"Client",t:"Sollicite le support",d:"Le client est en Stoplist."},{w:"Agent",t:"Crée la requête dans SFDC"},{w:"Automatique",t:"Affectation au Recouvrement"},{w:"Recouvrement",t:"Traite la régularisation"},{w:"Recouvrement",t:"Valide la régularisation"},{w:"Agent",t:"Traite la demande puis clôture"}],
+f:[["Type de demande","Technical Customer Demand"],["Catégorie du cas","Technical - Outside Maintenance"],["Propriétaire de la requête","Agent créateur"],["Groupe","Non précisé (attente process)"]],
+k:["S’assurer que la sollicitation est bloquante pour le client","Actions mineures ou majeures qui débloquent la situation","Ne couvre pas les questions sur un besoin non engagé","Via ticket : informer le client de la sollicitation vers le recouvrement. La clôture est effective via la requête HM créée"]},
+{id:"fact",nom:"Information (facturation)",quand:"Le client demande un duplicata, une facture, un détail ou une explication de facturation.",canal:"Via lignes ou tickets",
+motifs:["Duplicata","Facture","Détails","Explications liées à la facturation"],
+steps:[{w:"Client",t:"Appelle entrant ou Demande de rappel"},{w:"Agent",t:"Rassure sans lancer de recherches",d:"Il crée le dossier dans Administration Support."},{w:"Agent",t:"Oriente le client, au choix",alt:[{t:"Rappel",d:"Vers la ligne digital, choix 1 pour la partie Administrative."},{t:"Transfert",d:"Vers le pôle Relation Clients, via Talkdesk."}]}],
+f:[["Type de demande","Administrative Customer Demand"],["Catégorie du cas","Administrative Customer Demand"],["Objet","LEVEL 2"],["Propriétaire de la requête","FR - Customer Support - Digital"],["Groupe","FR - Customer Support - Digital"]],
+k:["Ne pas se lancer sur des recherches","Rassurer le client sur sa prise en charge","Créer le dossier dans Administration Support"]},
+{id:"kyb",nom:"KYB / KYC",quand:"Un partenaire demande de l’assistance ou une consultation.",canal:"Via mails",
+motifs:["Assistance sur sollicitation","Consultations"],
+steps:[{w:"Partenaire",t:"Envoie un mail"},{w:"Agent",t:"Crée la requête dans SFDC",d:"Le mail est joint en pièce jointe. L’origine est modifiée en Mail."},{w:"Agent",t:"Prend en charge et traite"},{w:"Agent",t:"Clôture la requête"}],
+f:[["Type de demande","Dossier"],["Catégorie du cas","Administration"],["Propriétaire de la requête","Agent créateur"],["Groupe",GRP]],
+k:["Penser à joindre le mail en pièce jointe","Modifier l’origine en mentionnant Mail"]}
+];
+function h(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function rows(a){return a.map(function(r){return '<div class="row"><dt>'+h(r[0])+'</dt><dd>'+h(r[1])+'</dd></div>'}).join("")}
+function tone(w){return /^(Client|Partenaire)/.test(w)?"tb":/^Agent/.test(w)?"ta":"tc"}
+function step(s,i){
+ var body='<span class="who '+tone(s.w)+'">'+h(s.w)+'</span><b>'+h(s.t)+'</b>'+(s.d?'<p>'+h(s.d)+'</p>':'');
+ if(s.alt)body+='<div class="alts">'+s.alt.map(function(a){return '<div class="alt"><b>'+h(a.t)+'</b><p>'+h(a.d)+'</p></div>'}).join("")+'</div>';
+ return '<li class="step"><div class="num">'+(i+1)+'</div><div class="card'+(s.hl?' hl':'')+'">'+body+'</div></li>'}
+function show(id){
+ var p=P.filter(function(x){return x.id===id})[0]||P[0];
+ document.querySelectorAll("#nav button").forEach(function(b){b.setAttribute("aria-current",b.dataset.id===p.id)});
+ var v=document.getElementById("view");
+ v.innerHTML='<div class="hero"><h1>'+h(p.nom)+(p.badge?'<span class="badge">'+h(p.badge)+'</span>':'')+'</h1><p class="lead">'+h(p.quand)+'</p>'+
+ '<div class="stats"><div class="stat"><small>Type de demande</small><span>'+h(p.f[0][1])+'</span></div><div class="stat"><small>Catégorie du cas</small><span>'+h(p.f[1][1])+'</span></div></div></div>'+
+ '<section><h2>Motifs concernés</h2><div class="motifs">'+p.motifs.map(function(m){return '<span>'+h(m)+'</span>'}).join("")+'</div></section>'+
+ '<section><h2>Le parcours</h2><ol class="steps">'+p.steps.map(step).join("")+'</ol></section>'+
+ '<section><h2>À renseigner dans la requête</h2><dl class="table">'+rows(p.f)+'</dl>'+(p.x?'<p class="sub">'+h(p.x.t)+'</p><dl class="table">'+rows(p.x.r)+'</dl>':'')+'</section>'+
+ '<section><h2>À savoir</h2><ul class="know">'+p.k.map(function(k){return k.charAt(0)==='!'?'<li class="imp">'+h(k.slice(1))+'</li>':'<li>'+h(k)+'</li>'}).join("")+'</ul></section>';
+ v.style.animation="none";void v.offsetWidth;v.style.animation="";
+ try{window.scrollTo({top:0})}catch(e){}
+}
+var nav=document.getElementById("nav");
+P.forEach(function(p){var b=document.createElement("button");b.type="button";b.dataset.id=p.id;b.textContent=p.nom;b.onclick=function(){show(p.id)};nav.appendChild(b)});
+var MOON='<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>';
+function setTheme(t,save){document.documentElement.dataset.theme=t;document.getElementById("ico").innerHTML=t==="dark"?SUN:MOON;
+ document.getElementById("tg").setAttribute("aria-label",t==="dark"?"Passer au thème clair":"Passer au thème sombre");
+ if(save){try{localStorage.setItem("theme",t)}catch(e){}}}
+var t0=null;try{t0=localStorage.getItem("theme")}catch(e){}
+if(t0!=="dark"&&t0!=="light")t0=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+setTheme(t0,false);
+document.getElementById("tg").onclick=function(){setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark",true)};
+show(P[0].id);
+</script>
+</body>
+</html>
